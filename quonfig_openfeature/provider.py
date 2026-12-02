@@ -272,7 +272,9 @@ class QuonfigProvider(AbstractProvider):
         message = f'Config "{flag_key}" has type {details.value_type}, expected string'
         warn = getattr(self._client, "_warn_read_failure", None)
         if callable(warn):  # the SDK's once-per-key WARN for a failed read
-            warn(flag_key, message)
+            # quonfig 3.2.0 added the required ``outcome`` argument: what the
+            # read then did. Here OpenFeature gets the default, reason ERROR.
+            warn(flag_key, message, 'returning the default with reason "ERROR"')
         return FlagResolutionDetails(
             value=default_value,
             reason=Reason.ERROR,

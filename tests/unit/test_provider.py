@@ -8,11 +8,12 @@ silently drift.
 
 from __future__ import annotations
 
+import inspect
 from unittest.mock import MagicMock
 
 import pytest
 from openfeature.flag_evaluation import ErrorCode, Reason
-from quonfig import EvaluationDetails
+from quonfig import EvaluationDetails, Quonfig
 
 from quonfig_openfeature import QuonfigProvider
 
@@ -200,7 +201,13 @@ def test_string_on_int_config_is_type_mismatch_with_one_evaluation(provider, moc
     assert result.error_message == 'Config "my-int" has type int, expected string'
     mock_client.evaluate_details.assert_called_once()
     mock_client.get_string_details.assert_not_called()
-    mock_client._warn_read_failure.assert_called_once_with("my-int", result.error_message)
+    mock_client._warn_read_failure.assert_called_once_with(
+        "my-int", result.error_message, 'returning the default with reason "ERROR"'
+    )
+    # The mock accepts any arguments, so bind the recorded call to the real
+    # SDK method: quonfig 3.2.0 made ``outcome`` required (qfg-8seuf.24).
+    args = mock_client._warn_read_failure.call_args.args
+    inspect.signature(Quonfig._warn_read_failure).bind(None, *args)
 
 
 def test_string_returns_default_when_missing(provider, mock_client):
