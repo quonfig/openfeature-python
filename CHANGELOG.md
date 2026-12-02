@@ -1,5 +1,28 @@
 # Changelog
 
+## 3.2.0 - 2026-12-02
+
+Require `quonfig` (sdk-python) `>=3.2.0` (floor raised from `>=3.1.0`).
+
+- The provider can now serve values stored in your workspace's `secrets/`
+  directory in the qf1 format (the format the `qfg secret` commands write).
+  sdk-python 3.2.0 decrypts them on each read with the private keys in your
+  environment (`QUONFIG_KEYSET`, ...); read them with the usual getters, for
+  example `get_string_value("stripe.webhook.secret", "")` (qfg-8seuf.24). A
+  secret that cannot be decrypted returns your default with `GENERAL`, like
+  any other decryption failure.
+- Values that relied on the old `decryptWith` no longer decrypt, same as in
+  sdk-python 3.2.0: they return your default with `GENERAL`. Move them to
+  `secrets/` with `qfg secret`.
+
+### Fixed
+
+- `get_string_value()` on a config that is not a string (for example a bool)
+  returns your default with `TYPE_MISMATCH` again. With quonfig 3.2.0 the
+  provider's call to the SDK's once-per-key read-failure warning was missing
+  an argument the SDK now requires, so the read raised and OpenFeature
+  reported `GENERAL` instead.
+
 ## 3.1.0 - 2026-10-29
 
 Require `quonfig` (sdk-python) `>=3.1.0` (floor raised from `>=3.0.0`).
