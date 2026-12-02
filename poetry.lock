@@ -1046,13 +1046,13 @@ dev = ["pre-commit", "pytest-asyncio", "tox"]
 
 [[package]]
 name = "quonfig"
-version = "3.1.0"
+version = "3.2.0"
 description = "Python SDK for Quonfig — feature flags and configuration management"
 optional = false
 python-versions = "<4.0,>=3.10"
 files = [
-    {file = "quonfig-3.1.0-py3-none-any.whl", hash = "sha256:421df3aea8fd8b6b55695f0ef35c22cb744fbc5768c8c9024fc7265e9d011213"},
-    {file = "quonfig-3.1.0.tar.gz", hash = "sha256:bae150de2d4c37c34d0446f31f05431fd33ab13fb115e9fe0aff524d93331aab"},
+    {file = "quonfig-3.2.0-py3-none-any.whl", hash = "sha256:b5cf76a0acfe9c1356f8726a924924c3f2127637708013a0ceb789cc8bda6f4e"},
+    {file = "quonfig-3.2.0.tar.gz", hash = "sha256:5c1abee18a4230c7f94ac9a97aacc6461fd5a04503b4eaec59de2aaaa77e12e4"},
 ]
 
 [package.dependencies]
@@ -1262,4 +1262,4 @@ anyio = ">=3.0.0"
 [metadata]
 lock-version = "2.0"
 python-versions = ">=3.10,<4.0"
-content-hash = "50e1c372741bd30f3335d001adfadffb31481e4ca87b0ecaa0a0e2793409080b"
+content-hash = "3e59ffe0c28736abc8cb61081cd0d6ccb800708c2646c7a1b2a646b14a245147"
