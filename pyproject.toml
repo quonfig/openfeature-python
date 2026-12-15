@@ -12,8 +12,9 @@ packages = [{include = "quonfig_openfeature"}]
 # support in 0.0.15.
 python = ">=3.10,<4.0"
 # Runtime dependency on the Quonfig Python SDK, resolved from the published
-# `quonfig` distribution on PyPI. Floor 3.2.0: reads secrets/ in the qf1
-# format (qfg-8seuf.24). 3.1.0: PARSE_ERROR for a malformed
+# `quonfig` distribution on PyPI. Floor 4.0.0: the major that removes the
+# old decryptWith format and quonfig.crypto (qfg-8seuf.29.14). 3.2.0: reads
+# secrets/ in the qf1 format (qfg-8seuf.24). 3.1.0: PARSE_ERROR for a malformed
 # value in the *_details getters, and evaluate_details (the stored-form read
 # behind duration-as-ISO-text) (qfg-wg1n, qfg-pwrv). 3.0.0: the cross-SDK typed-getter
 # contract (qfg-zvyy.5): no string coercion, safe int<->float only, a failed
@@ -21,7 +22,7 @@ python = ">=3.10,<4.0"
 # raises (qfg-6vno); 2.0.0 blocking init and the on_init_failure "fail" default
 # (qfg-9p4i.12). Keep this a bare ">=" floor: release.yaml parses it to wait
 # for that version on PyPI.
-quonfig = ">=3.2.0"
+quonfig = ">=4.0.0"
 openfeature-sdk = ">=0.7.0"
 
 [tool.poetry.group.dev.dependencies]

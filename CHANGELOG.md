@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+Moves to `quonfig` (sdk-python) 4.0.0, the parent SDK's new major
+(qfg-8seuf.29.14). The runtime floor moves from `>=3.2.0` to `>=4.0.0`. It
+stays a bare `>=` floor, as in every earlier release, because `release.yaml`
+reads it to wait for that version on PyPI.
+
+- **The client type the provider exposes changes.** `QuonfigProvider.get_client()`
+  now returns a sdk-python 4.x `Quonfig`. Code that uses that escape hatch gets
+  the 4.0.0 behaviour: `quonfig.crypto` (`encrypt`, `decrypt`, the key
+  generators) and `Value.decrypt_with` are gone, and a value still carrying the
+  old `decryptWith` field is served as stored instead of failing. See the
+  sdk-python 4.0.0 changelog.
+- Through the provider, a value still in the old `decryptWith` format now
+  returns its stored value with a success reason, where 3.2.0 returned your
+  default with `GENERAL`. Move such values to `secrets/` with `qfg secret
+  migrate`.
+- No provider code changed; the unit, integration and conformance suites pass
+  unchanged against `quonfig` 4.0.0.
+
 ## 3.2.0 - 2026-12-02
 
 Require `quonfig` (sdk-python) `>=3.2.0` (floor raised from `>=3.1.0`).
