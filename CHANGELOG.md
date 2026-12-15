@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 4.0.0 - 2026-12-15
 
 Moves to `quonfig` (sdk-python) 4.0.0, the parent SDK's new major
 (qfg-8seuf.29.14). The runtime floor moves from `>=3.2.0` to `>=4.0.0`. It
